@@ -1,0 +1,160 @@
+/* ===== COMPOSANTS : boutons, onglets, séparateur, texte, icône ===== */
+
+/* Icône fleur de cerisier : 2 PNG (rose + blanc), on affiche l'un ou l'autre selon le fond du bouton.
+   Par défaut = blanche (boutons dégradés). Les variantes sont plus bas (.btn-outline). */
+.icon { position: relative; display: inline-block; flex: none; width: 1.4em; height: 1.4em; transition: transform .7s cubic-bezier(.3, 1.5, .5, 1); }
+.icon::before, .icon::after { content: ''; position: absolute; inset: 0; background: center / contain no-repeat; transition: opacity .25s; }
+.icon::before { background-image: var(--icon-white); }
+.icon::after  { background-image: var(--icon-pink); opacity: 0; }
+
+/* Bouton dégradé (LINKS, onglets) */
+.btn { position: relative; overflow: hidden; display: inline-flex; align-items: center; justify-content: center; gap: 10px; height: 32px; padding: 0 20px; border-radius: 999px; background: var(--grad-btn); color: #fff; font: 600 17px/1 var(--f-ui); text-transform: uppercase; transition: transform .3s cubic-bezier(.3, 1.6, .5, 1), box-shadow .3s, opacity .2s; }
+.btn .icon { width: 26px; height: 26px; }
+.btn--links { padding-left: 8px; width: 125px; }
+/* Reflet qui traverse le bouton au survol */
+.btn::after { content: ''; position: absolute; top: 0; bottom: 0; left: -60%; width: 40%; background: linear-gradient(100deg, transparent, rgba(255, 255, 255, .55), transparent); transform: skewX(-20deg); pointer-events: none; }
+.btn:hover { transform: translateY(-2px); box-shadow: 0 8px 18px rgba(255, 80, 144, .35); }
+.btn:hover .icon { transform: rotate(144deg) scale(1.12); }
+.btn:active { transform: translateY(0) scale(.96); }
+
+/* Onglets (ETHIC / DESIGN, RACE / ORIGIN STORY / TRIVIA) */
+.tabs { display: flex; justify-content: center; gap: 42px; margin-top: 52px; }
+.tabs .btn { min-width: 124px; font-size: 16px; }
+.tabs .btn[aria-selected="true"] { opacity: .6; }
+
+/* Séparateur : tirets + petite fleur au centre */
+.divider { position: relative; width: 100%; height: 26px; margin: 48px auto 58px; max-width: 630px; border: 0; }
+.divider::before { content: ''; position: absolute; left: 0; right: 0; top: 12px; height: 2px; background: linear-gradient(90deg, transparent 10px, var(--c-divider) 10px 30px, transparent 30px) center / 39px 2px repeat-x; -webkit-mask: linear-gradient(90deg, #000 calc(50% - 30px), transparent calc(50% - 30px) calc(50% + 30px), #000 calc(50% + 30px)); mask: linear-gradient(90deg, #000 calc(50% - 30px), transparent calc(50% - 30px) calc(50% + 30px), #000 calc(50% + 30px)); }
+.divider::after { content: ''; position: absolute; left: 50%; top: 0; width: 26px; height: 26px; margin-left: -13px; background: var(--icon-pink) center / contain no-repeat; animation: sway 6s ease-in-out infinite alternate; }
+.card--center .divider { margin: 28px auto; }
+
+/* Gros bouton contour (I AGREE / SEE MORE) : au survol, il grossit simplement.
+   L'état .is-active (après un clic sur "I agree") reste rempli en rose. */
+.btn-outline { display: inline-flex; align-items: center; gap: 14px; height: 53px; padding: 0 28px 0 18px; border: 2px solid var(--c-border); border-radius: 999px; color: var(--c-border); font: 500 22px/1 var(--f-heading); text-transform: uppercase;
+  background: linear-gradient(var(--c-agree), var(--c-agree)) center / 0% 100% no-repeat;
+  transition: transform .35s cubic-bezier(.3, 1.6, .5, 1), background-size .45s cubic-bezier(.6, 0, .2, 1), color .3s, border-color .3s; }
+.btn-outline .icon { width: 34px; height: 34px; transition: none; }
+.btn-outline .icon::before { opacity: 0; }   /* fleur rose sur fond blanc */
+.btn-outline .icon::after  { opacity: 1; }
+.btn-outline.is-active { background-size: 100% 100%; border-color: var(--c-agree); color: #fff; }
+.btn-outline.is-active .icon::before { opacity: 1; }  /* une fois validé : fleur blanche sur fond rose */
+.btn-outline.is-active .icon::after  { opacity: 0; }
+.btn-outline:hover { transform: scale(1.06); }
+.btn-outline:active { transform: scale(.97); }
+.action { display: flex; justify-content: center; margin-top: 70px; }
+
+/* Texte */
+.prose { max-width: 631px; margin: 0 auto; text-align: justify; }
+.prose p + p, .prose ul + p { margin-top: 27px; }
+.text { text-align: justify; margin-top: 8px; }
+.text p + p { margin-top: 27px; }
+
+/* Listes : puces en fleur de cerisier qui tourne au survol */
+.list { list-style: none; padding-left: 30px; margin-top: 8px; text-align: left; }
+.list li { position: relative; transition: transform .3s cubic-bezier(.3, 1.6, .5, 1); }
+.list li::before { content: ''; position: absolute; left: -30px; top: 4px; width: 20px; height: 20px; background: var(--icon-pink) center / contain no-repeat; transition: transform .7s cubic-bezier(.3, 1.5, .5, 1); }
+.list li:hover { transform: translateX(5px); }
+.list li:hover::before { transform: rotate(144deg) scale(1.2); }
+
+/* Images */
+.sketch { width: 100%; max-width: 380px; justify-self: center; transition: transform .6s cubic-bezier(.3, 1.4, .5, 1), filter .4s; }
+.sketch:hover { transform: scale(1.05); }
+.eye { width: 140px; margin: 50px auto 0; transition: transform .5s cubic-bezier(.3, 1.4, .5, 1), filter .4s; }
+.eye:hover { transform: scale(1.08); filter: drop-shadow(0 0 16px rgba(255, 120, 160, .65)); }
+.refsheet { margin-top: 0; }
+
+/* Aperçu cliquable d'une refsheet */
+.viewer-thumb { position: relative; display: block; width: 100%; padding: 0; overflow: hidden; border: 2px solid var(--c-border); border-radius: 24px; background: var(--c-bg); cursor: zoom-in; transition: box-shadow .35s, transform .45s cubic-bezier(.3, 1.4, .5, 1); }
+.viewer-thumb img { display: block; width: 100%; height: auto; transition: transform .7s cubic-bezier(.3, 1, .4, 1); }
+.viewer-thumb:hover { box-shadow: 0 12px 30px rgba(255, 120, 160, .28); }
+.viewer-thumb:hover img { transform: scale(1.025); }
+.viewer-thumb__hint { position: absolute; right: 14px; bottom: 14px; display: inline-flex; align-items: center; gap: 8px; height: 38px; padding: 0 18px 0 12px; border-radius: 999px; background: var(--grad-btn); color: #fff; font: 500 15px/1 var(--f-heading); text-transform: uppercase; box-shadow: 0 4px 12px rgba(255, 80, 144, .3); transition: transform .35s cubic-bezier(.3, 1.6, .5, 1); }
+.viewer-thumb__hint svg, .lb svg { width: 20px; height: 20px; fill: none; stroke: currentColor; stroke-width: 2.2; stroke-linecap: round; stroke-linejoin: round; }
+.viewer-thumb:hover .viewer-thumb__hint { transform: scale(1.08); }
+
+/* ===== Visionneuse plein écran ===== */
+.lb-lock { overflow: hidden; }
+.lb { position: fixed; inset: 0; z-index: 100; display: block; background: rgba(255, 226, 236, .96); -webkit-backdrop-filter: blur(10px); backdrop-filter: blur(10px); opacity: 0; visibility: hidden; transition: opacity .3s, visibility 0s .3s; }
+.lb.is-open { opacity: 1; visibility: visible; transition-delay: 0s; }
+.lb__stage { position: absolute; inset: 0; overflow: hidden; touch-action: none; cursor: grab; user-select: none; -webkit-user-select: none; }
+.lb__stage.is-drag { cursor: grabbing; }
+.lb__img { position: absolute; left: 0; top: 0; max-width: none; transform-origin: 0 0; will-change: transform; user-select: none; -webkit-user-drag: none; opacity: 0; transition: opacity .3s; }
+.lb.is-open .lb__img { opacity: 1; }
+
+.lb__btn { display: inline-flex; align-items: center; justify-content: center; gap: 8px; width: 44px; height: 44px; padding: 0; border: 2px solid var(--c-border); border-radius: 50%; background: #fff; color: var(--c-heading); cursor: pointer; transition: transform .35s cubic-bezier(.3, 1.6, .5, 1), background .2s, color .2s; }
+.lb__btn:hover { transform: scale(1.1); }
+.lb__btn:active { transform: scale(.94); }
+.lb__btn[hidden] { display: none; }
+.lb__btn--close { border: 0; background: var(--grad-btn); color: #fff; box-shadow: 0 4px 12px rgba(255, 80, 144, .3); }
+
+.lb__top { position: absolute; left: 0; right: 0; top: 0; display: flex; align-items: center; justify-content: space-between; padding: 16px 18px; pointer-events: none; }
+.lb__top > * { pointer-events: auto; }
+.lb__name { height: 44px; padding: 0 22px; display: inline-flex; align-items: center; border: 2px solid var(--c-border); border-radius: 999px; background: #fff; color: var(--c-heading); font: 500 17px/1 var(--f-heading); text-transform: uppercase; }
+.lb__nav { position: absolute; top: 50%; margin-top: -22px; }
+.lb__nav--prev { left: 18px; } .lb__nav--next { right: 18px; }
+
+.lb__bar { position: absolute; left: 50%; bottom: calc(18px + env(safe-area-inset-bottom, 0px)); display: flex; align-items: center; gap: 8px; padding: 8px; transform: translateX(-50%); border: 2px solid var(--c-border); border-radius: 999px; background: #fff; box-shadow: 0 10px 28px rgba(255, 120, 160, .25); white-space: nowrap; }
+.lb__bar .lb__btn { border-color: transparent; background: var(--c-bg); width: 40px; height: 40px; }
+.lb__bar .lb__btn:hover { background: #FFE3EB; }
+.lb__pct { min-width: 58px; text-align: center; color: var(--c-heading); font: 500 16px/1 var(--f-heading); }
+.lb__bar .lb__dl { border: 0; width: auto; padding: 0 18px 0 14px; border-radius: 999px; background: var(--grad-btn); color: #fff; font: 500 15px/1 var(--f-heading); text-transform: uppercase; text-decoration: none; }
+.lb__bar .lb__dl:hover { background: var(--grad-btn); }
+
+.lb__loading { position: absolute; left: 50%; top: 16px; display: inline-flex; align-items: center; gap: 8px; height: 44px; padding: 0 20px 0 14px; transform: translate(-50%, -12px); border-radius: 999px; background: #fff; border: 2px solid var(--c-border); color: var(--c-heading); font: 500 14px/1 var(--f-heading); text-transform: uppercase; opacity: 0; pointer-events: none; transition: opacity .25s, transform .35s cubic-bezier(.3, 1.4, .5, 1); }
+.lb__loading.is-on { opacity: 1; transform: translate(-50%, 0); }
+.lb__flower { width: 22px; height: 22px; background: var(--icon-pink) center / contain no-repeat; animation: lb-spin 2.4s linear infinite; }
+@keyframes lb-spin { to { transform: rotate(360deg); } }
+
+@media (max-width: 640px) {
+  .lb__top { padding: 12px; }
+  .lb__name { height: 40px; padding: 0 16px; font-size: 14px; }
+  .lb__top .lb__btn, .lb__nav { width: 40px; height: 40px; }
+  .lb__nav { margin-top: -20px; } .lb__nav--prev { left: 8px; } .lb__nav--next { right: 8px; }
+  .lb__loading { top: auto; bottom: calc(86px + env(safe-area-inset-bottom, 0px)); left: 50%; height: 36px; font-size: 12px; transform: translate(-50%, 10px); }
+  .lb__loading.is-on { transform: translate(-50%, 0); }
+  .lb__bar { gap: 4px; padding: 6px; }
+  .lb__bar .lb__btn { width: 38px; height: 38px; }
+  .lb__pct { min-width: 48px; font-size: 14px; }
+  .lb__bar .lb__dl span { display: none; }
+  .lb__bar .lb__dl { width: 38px; padding: 0; }
+  .viewer-thumb { border-radius: 18px; }
+  .viewer-thumb__hint { right: 8px; bottom: 8px; height: 32px; padding: 0 14px 0 10px; font-size: 13px; }
+}
+#refsheet { scroll-margin-top: 100px; }
+
+/* Pétales du petit feu d'artifice (bouton "I agree") */
+.fx-petal { position: fixed; z-index: 60; pointer-events: none; background: var(--icon-pink) center / contain no-repeat; }
+
+/* ===== RESPONSIVE (téléphone) ===== */
+@media (max-width: 640px) {
+  /* Onglets : passent à la ligne si besoin au lieu de déborder */
+  .tabs { flex-wrap: wrap; gap: 10px; margin-top: 30px; }
+  .tabs .btn { flex: 1 1 auto; min-width: 0; height: 38px; padding: 0 14px; font-size: 14px; }
+
+  /* Titres : icônes plus petites */
+  .title { gap: 10px; }
+  .title::before, .title::after { width: 30px; height: 30px; }
+
+  /* Séparateur plus compact */
+  .divider { margin: 32px auto 36px; }
+  .card--center .divider { margin: 24px auto; }
+
+  /* Texte : aligné à gauche (le justifié crée de gros trous sur petit écran) */
+  .prose, .text { text-align: left; }
+  .prose p + p, .prose ul + p, .text p + p { margin-top: 18px; }
+
+  /* Listes */
+  .list { padding-left: 28px; }
+  .list li + li { margin-top: 10px; }
+  .list li::before { left: -28px; top: 2px; width: 18px; height: 18px; }
+
+  /* Images */
+  .sketch { max-width: 280px; }
+  .eye { width: 100px; margin-top: 32px; }
+  .refsheet { margin-top: 0; }
+
+  /* Gros boutons : le texte peut passer sur 2 lignes */
+  .action { margin-top: 40px; }
+  .btn-outline { max-width: 100%; height: auto; min-height: 48px; gap: 10px; padding: 10px 22px 10px 14px; font-size: 17px; line-height: 1.15; text-align: left; }
+  .btn-outline .icon { width: 28px; height: 28px; }
+}

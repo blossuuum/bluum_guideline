@@ -1,0 +1,105 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Bluum Guideline – Guideline</title>
+  <link rel="stylesheet" href="css/base.css">
+  <link rel="stylesheet" href="css/layout.css">
+  <link rel="stylesheet" href="css/components.css">
+  <link rel="stylesheet" href="css/petals.css">
+  <link rel="stylesheet" href="css/motion.css">
+  <link rel="icon" type=".../assets/images/png" href="images/icon.png" />
+  <script>document.documentElement.classList.add('js')</script>
+</head>
+<body data-page="guideline">
+  <div class="page">
+    <div id="site-header"></div>
+
+    <main class="card">
+
+      <!-- Section 1 : Mandatory asking (onglets Ethic / Design) -->
+      <section class="card__section">
+        <h1 class="title title--tight title--ask centered">Mandatory asking</h1>
+        <div class="tabs" role="tablist">
+          <button class="btn" role="tab" data-tab="ethic">Ethic</button>
+          <button class="btn" role="tab" data-tab="design">Design</button>
+        </div>
+        <div class="divider" role="separator"></div>
+
+        <div class="split" data-panel="ethic">
+          <div>
+            <h2 class="heading">Ethic</h2>
+            <ul class="list">
+              <li>I accept NSFW only if I ask it.</li>
+              <li>Do not sexualize my OC unless I explicitly ask for it.</li>
+              <li>Do not depict my OC in fetishistic or sexually explicit situations without my explicit consent.</li>
+              <li>Do not place my OC in romantic or sexual relationships with other characters without asking me first.</li>
+              <li>Do not portray my OC engaging in actions that contradict their established personality or values without asking me first.</li>
+              <li>Do not make Bluum look like a child; she is an adult and should not appear underage... (like, 10yo)</li>
+            </ul>
+          </div>
+          <img class="sketch" src="assets/images/bluum-sketch.png" alt="Sketch of Bluum">
+        </div>
+
+        <div class="split" data-panel="design">
+          <div>
+            <h2 class="heading">Design</h2>
+            <ul class="list">
+              <li>You can do some minor design modifications (remove the jacket, untie the hair, etc.)</li>
+              <li>You can slightly modify the color palette if necessary.</li>
+              <li>You can simplify the details as needed for the chibis.</li>
+              <li>You can add accessories in the Zelda theme if desired.</li>
+            </ul>
+          </div>
+          <img class="sketch" src="assets/images/bluum-sketch.png" alt="Sketch of Bluum">
+        </div>
+
+        <div class="action">
+          <button class="btn-outline" id="agree"><span class="icon" aria-hidden="true"></span>I agree these asking</button>
+        </div>
+      </section>
+
+      <!-- Section 2 : Refsheet (affichée après "I agree these asking") -->
+      <section class="card__section" id="refsheet" hidden>
+        <h1 class="title title--tight title--ref centered">Refsheet</h1>
+        <div class="tabs" role="tablist">
+          <button class="btn" role="tab" data-tab="rs-turn">Turn around</button>
+          <button class="btn" role="tab" data-tab="rs-outfits">Alt outfits</button>
+        </div>
+        <div class="divider" role="separator"></div>
+
+        <!-- Aperçus légers ; un clic ouvre la visionneuse (js/viewer.js) avec la version HD.
+             Images dans assets/images/web/ ; l'original PNG sert au téléchargement. -->
+        <div class="refsheet" data-panel="rs-turn">
+          <button class="viewer-thumb" type="button" data-viewer data-name="Turn around"
+            data-preview="assets/images/web/refsheet-1-preview.webp" data-zoom="assets/images/web/refsheet-1-zoom.webp" data-w="7000" data-h="2730"
+            data-full="assets/images/refsheet.png" data-size="8 MB">
+            <img src="assets/images/web/refsheet-1-preview.webp" width="1800" height="702" alt="Refsheet of Bluum: turn around, face and eyes close up" decoding="async">
+            <span class="viewer-thumb__hint"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="6.5"/><path d="M16 16l5 5M11 8v6M8 11h6"/></svg>Zoom</span>
+          </button>
+        </div>
+        <div class="refsheet" data-panel="rs-outfits">
+          <button class="viewer-thumb" type="button" data-viewer data-name="Alt outfits"
+            data-preview="assets/images/web/refsheet-2-preview.webp" data-zoom="assets/images/web/refsheet-2-zoom.webp" data-w="7000" data-h="2042"
+            data-full="assets/images/refsheet2.png" data-size="13 MB">
+            <img src="assets/images/web/refsheet-2-preview.webp" width="1800" height="525" alt="Refsheet of Bluum: alternative outfits, fairy and details" loading="lazy" decoding="async">
+            <span class="viewer-thumb__hint"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="6.5"/><path d="M16 16l5 5M11 8v6M8 11h6"/></svg>Zoom</span>
+          </button>
+        </div>
+        <div class="action">
+          <a class="btn-outline" id="see-more" href="https://drive.google.com/drive/folders/1os90UBpVXgJajibHQyK5CUwzguJnKLYj?usp=drive_link"><span class="icon" aria-hidden="true"></span>See more</a>
+        </div>
+      </section>
+
+    </main>
+
+  </div>
+  <script src="js/config.js"></script>
+  <script src="js/header.js"></script>
+  <script src="js/petals.js"></script>
+  <script src="js/tabs.js"></script>
+  <script src="js/transitions.js"></script>
+  <script src="js/viewer.js"></script>
+</body>
+</html>

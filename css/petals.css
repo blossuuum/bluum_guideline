@@ -1,0 +1,2 @@
+/* ===== PÉTALES : canevas fixe tout au fond, derrière le contenu ===== */
+#petals { position: fixed; inset: 0; width: 150%; height: 150%; z-index: 0; pointer-events: none; }

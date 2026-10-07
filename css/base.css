@@ -1,0 +1,55 @@
+/* ===== BASE : variables (couleurs, polices), reset, typographie ===== */
+@import url('https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600&family=Inter:wght@600;700&family=Nunito:wght@400;600&family=Sancreek&display=swap');
+@import url('https://fonts.googleapis.com/css2?family=Nunito:wght@400;600&display=swap');
+
+/* Polices locales : le chemin est relatif à ce fichier CSS, d'où le "../" */
+@font-face {
+  font-family: 'Hylia Serif';
+  src: url('../assets/fonts/HyliaSerifBeta-Regular.otf') format('opentype');
+  font-weight: 100 900;
+  font-display: swap;
+}
+@font-face {
+  font-family: 'RocknRoll One';
+  src: url('../assets/fonts/RocknRollOne-Regular.ttf') format('truetype');
+  font-weight: 100 900;
+  font-display: swap;
+}
+:root {
+  /* Couleurs (relevées sur la maquette) */
+  --c-bg: #FFF2F5;
+  --c-card: #FFFFFF;
+  --c-border: #FFB5C8;
+  --c-text: #FF97B6;
+  --c-heading: #FF78A0;
+  --c-nav: #FF78A0;
+  --c-nav-active: #FFBCD0;
+  --c-divider: #FF86A6;
+  --c-agree: #FF7BA5;
+  --grad-btn: linear-gradient(90deg, #FFBED8, #FF5090);
+  --grad-title: linear-gradient(90deg, #FFAFCB, #FF5278);
+
+  /* Polices : à changer ici uniquement */
+  --f-title: 'Hylia Serif', serif;          /* gros titres */
+  --f-heading: 'RocknRoll One', sans-serif; /* sous-titres et gros boutons */
+  --f-ui: 'RocknRoll One', sans-serif;      /* menu et petits boutons */
+  --f-body: 'Nunito', sans-serif;      /* texte courant */
+
+  /* Icônes fleur de cerisier : 2 PNG distincts (à remplacer par les tiens, même nom) */
+  --icon-pink:  url('../assets/icons/sakura-pink.png');   /* sur fond blanc */
+  --icon-white: url('../assets/icons/sakura-white.png');  /* sur fond rose / dégradé */
+
+  /* Dimensions */
+  --w-site: 1005px;
+  --radius-card: 32px;
+}
+
+*, *::before, *::after { box-sizing: border-box; }
+html { background: var(--c-bg); }
+body { margin: 0; min-height: 100vh; font-family: var(--f-body); font-size: 20px; line-height: 27px; color: var(--c-text); }
+h1, h2, p, ul { margin: 0; }
+a { color: inherit; text-decoration: none; }
+button { font: inherit; border: 0; background: none; cursor: pointer; padding: 0; }
+img { display: block; max-width: 100%; }
+:focus-visible { outline: 3px solid var(--c-heading); outline-offset: 3px; }
+[hidden] { display: none !important; }

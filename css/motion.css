@@ -1,0 +1,14 @@
+/* ===== MOTION : animations de page, accessibilité ===== */
+
+/* Avant l'animation d'entrée, la carte est masquée (évite un flash) ; filet de sécurité si le JS échoue */
+.js .card:not(.is-ready) { opacity: 0; animation: failsafe 0s 2.5s forwards; }
+
+@keyframes title-shimmer { to { background-position: -200% 0; } }
+@keyframes sway { from { transform: rotate(-12deg) scale(.95); } to { transform: rotate(12deg) scale(1.05); } }
+@keyframes failsafe { to { opacity: 1; } }
+
+/* Accessibilité : on coupe toutes les animations si l'utilisateur le demande */
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { animation: none !important; transition-duration: .01ms !important; }
+  .js .card:not(.is-ready) { opacity: 1; }
+}

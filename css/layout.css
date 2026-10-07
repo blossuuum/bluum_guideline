@@ -1,0 +1,122 @@
+/* ===== LAYOUT : structure de page, en-tête, carte blanche ===== */
+.page { position: relative; z-index: 1; width: min(var(--w-site), 100% - 2rem); margin: 0 auto; padding: 41px 0 61px; }
+
+/* En-tête (généré par js/header.js) */
+.site-header { position: sticky; top: 16px; z-index: 20; display: grid; grid-template-columns: 1fr auto 1fr; align-items: center; height: 70px; padding: 0 52px 0 62px; background: rgba(255, 255, 255, .9); -webkit-backdrop-filter: blur(10px); backdrop-filter: blur(10px); border-radius: 999px; box-shadow: 0 8px 24px rgba(255, 140, 170, .22); }
+.site-header__logo img { height: 24px; width: auto; transition: transform .45s cubic-bezier(.3, 1.6, .5, 1); }
+.site-header__logo:hover img { transform: scale(1.07); }
+.site-nav { display: flex; gap: 72px; font: 600 17px/1 var(--f-ui); text-transform: uppercase; }
+.site-nav a { position: relative; color: var(--c-nav); transition: color .2s, transform .3s cubic-bezier(.3, 1.6, .5, 1); }
+.site-nav a:hover { transform: translateY(-2px); }
+.site-nav a[aria-current="page"] { color: var(--c-nav-active); pointer-events: none; }
+/* Petite fleur qui éclot à gauche du lien survolé / de la page active */
+.site-nav a:hover::before, .site-nav a:focus-visible::before, .site-nav a[aria-current="page"]::before { opacity: 1; transform: scale(1) rotate(0); }
+.site-header .btn { justify-self: end; }
+.site-menu { display: contents; }     /* sur ordinateur, le menu et LINKS s'alignent directement dans l'en-tête */
+.nav-toggle { display: none; }
+
+/* Carte blanche principale */
+.card { position: relative; margin-top: 53px; min-height: 605px; background: var(--c-card); border: 3px solid var(--c-border); border-radius: var(--radius-card); overflow: hidden; transform-origin: 50% 35%; }
+.card--center { display: flex; flex-direction: column; justify-content: center; padding: 60px 0; }
+.card__section { padding: 82px 92px 70px; }
+.card__section + .card__section { border-top: 3px solid var(--c-border); }
+
+/* Titres */
+.title { font: 400 54px/1.1 var(--f-title); text-align: center; text-transform: uppercase; background: linear-gradient(90deg, #FFAFCB, #FF5278, #FFAFCB) 0 0 / 200% 100% repeat-x; -webkit-background-clip: text; background-clip: text; color: transparent; animation: title-shimmer 4s linear infinite paused; }
+.title:hover { animation-play-state: running; }
+/* Une fleur de cerisier de chaque côté des grands titres */
+.title { display: flex; align-items: center; justify-content: space-between; gap: 16px; width: 100%; max-width: 860px; margin-inline: auto; }
+.title::before, .title::after { content: ''; flex: none; width: 56px; height: 56px; background: var(--title-icon, var(--icon-pink)) center / contain no-repeat; }
+/* Icône propre à chaque titre (fichiers dans assets/images) */
+.title--story { --title-icon: url('../assets/images/5.png'); }
+.title--ask   { --title-icon: url('../assets/images/6.png'); }
+.title--ref   { --title-icon: url('../assets/images/2.png'); }
+/* Icônes rapprochées du titre (titres courts) */
+.title--tight { justify-content: center; gap: 28px; }
+/* Pas d'icône (titre de l'accueil) */
+.title--plain { justify-content: center; }
+.title--plain::before, .title--plain::after { display: none; }
+.heading { font: 500 40px/1.2 var(--f-heading); color: var(--c-heading); text-transform: uppercase; }
+
+/* Colonnes : texte + illustration (page Guideline) */
+.split { display: grid; grid-template-columns: 1fr 380px; gap: 40px; align-items: center; padding-inline: 5px; }
+.centered { text-align: center; }
+
+/* ===== RESPONSIVE ===== */
+
+/* Tablette / petit écran */
+@media (max-width: 800px) {
+  .site-header { grid-template-columns: auto 1fr auto; padding: 0 20px; }
+  .site-nav { gap: 20px; font-size: 14px; justify-self: center; }
+  .site-nav a::before { display: none; }
+  .card__section { padding: 50px 24px 50px; }
+  .title { font-size: 40px; }
+  .title::before, .title::after { width: 40px; height: 40px; }
+  .heading { font-size: 32px; }
+  .split { grid-template-columns: 1fr; }
+}
+
+/* Téléphone */
+@media (max-width: 640px) {
+  body { font-size: 16px; line-height: 24px; }
+  .page { width: calc(100% - 1.5rem); padding: 10px 0 40px; }
+
+  /* En-tête : logo + bouton sandwich ; le menu se déroule en panneau dessous */
+  .site-header { top: 8px; grid-template-columns: 1fr auto; height: 58px; padding: 0 9px 0 22px; border-radius: 999px; }
+  .site-header__logo { justify-self: start; }
+  .site-header__logo img { height: 20px; }
+
+  .nav-toggle { position: relative; display: block; width: 42px; height: 42px; border-radius: 50%; background: var(--grad-btn); box-shadow: 0 4px 12px rgba(255, 80, 144, .3); transition: transform .3s cubic-bezier(.3, 1.6, .5, 1); }
+  .nav-toggle:active { transform: scale(.92); }
+  .nav-toggle span { position: absolute; left: 12px; width: 18px; height: 2.5px; border-radius: 2px; background: #fff; transition: transform .35s cubic-bezier(.5, 0, .2, 1), opacity .2s, top .35s cubic-bezier(.5, 0, .2, 1); }
+  .nav-toggle span:nth-child(1) { top: 14px; }
+  .nav-toggle span:nth-child(2) { top: 19.5px; }
+  .nav-toggle span:nth-child(3) { top: 25px; }
+  .site-header.is-open .nav-toggle span:nth-child(1) { top: 19.5px; transform: rotate(45deg); }
+  .site-header.is-open .nav-toggle span:nth-child(2) { opacity: 0; transform: scaleX(0); }
+  .site-header.is-open .nav-toggle span:nth-child(3) { top: 19.5px; transform: rotate(-45deg); }
+
+  /* Panneau du menu */
+  .site-menu { display: flex; flex-direction: column; gap: 6px; position: absolute; top: calc(100% + 10px); left: 0; right: 0; padding: 12px; background: #fff; border: 2px solid var(--c-border); border-radius: 28px; box-shadow: 0 16px 36px rgba(255, 120, 160, .28);
+    opacity: 0; visibility: hidden; pointer-events: none; transform: translateY(-10px) scale(.97); transform-origin: 85% 0;
+    transition: opacity .25s, transform .4s cubic-bezier(.3, 1.4, .5, 1), visibility 0s .4s; }
+  .site-header.is-open .site-menu { opacity: 1; visibility: visible; pointer-events: auto; transform: none; transition-delay: 0s; }
+
+  .site-nav { flex-direction: column; gap: 4px; font-size: 19px; }
+  .site-nav a { display: flex; align-items: center; justify-content: space-between; padding: 15px 20px; border-radius: 18px; opacity: 0; transform: translateY(-6px); transition: opacity .3s, transform .4s cubic-bezier(.3, 1.4, .5, 1), background .2s, color .2s; }
+  .site-nav a:hover { transform: none; }
+  .site-nav a:active { background: #FFF2F5; }
+  .site-nav a[aria-current="page"] { background: #FFF2F5; color: var(--c-heading); }
+  .site-nav a::before { display: none; }
+  .site-nav a[aria-current="page"]::after { content: ''; width: 24px; height: 24px; background: var(--icon-pink) center / contain no-repeat; animation: sway 6s ease-in-out infinite alternate; }
+
+  .site-menu .btn--links { justify-self: stretch; width: auto; height: 46px; margin-top: 6px; font-size: 18px; opacity: 0; transform: translateY(-6px); transition: opacity .3s, transform .4s cubic-bezier(.3, 1.4, .5, 1), box-shadow .3s; }
+  .site-menu .btn--links:hover { transform: none; }
+
+  /* Les liens apparaissent les uns après les autres à l'ouverture */
+  .site-header.is-open .site-nav a, .site-header.is-open .btn--links { opacity: 1; transform: none; }
+  .site-header.is-open .site-nav a:nth-child(1) { transition-delay: .05s; }
+  .site-header.is-open .site-nav a:nth-child(2) { transition-delay: .1s; }
+  .site-header.is-open .site-nav a:nth-child(3) { transition-delay: .15s; }
+  .site-header.is-open .site-nav a:nth-child(4) { transition-delay: .2s; }
+  .site-header.is-open .btn--links { transition-delay: .22s; }
+
+  /* Carte */
+  .card { margin-top: 20px; min-height: 0; border-width: 2px; border-radius: 24px; }
+  .card--center { padding: 40px 22px; }
+  .card__section { padding: 40px 20px 44px; }
+  .card__section + .card__section { border-top-width: 2px; }
+
+  /* Titres */
+  .title { font-size: 34px; }
+  .heading { font-size: 26px; }
+  .split { gap: 24px; padding-inline: 0; }
+}
+
+/* Petits téléphones */
+@media (max-width: 380px) {
+  .title { font-size: 30px; }
+  .heading { font-size: 23px; }
+  .card__section { padding-inline: 16px; }
+  .card--center { padding-inline: 18px; }
+}
